@@ -1,1 +1,395 @@
 
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <title>TAITAN MUSIC | تایتان موزیک</title>
+  <meta name="description" content="تایتان موزیک؛ خانه موسیقی ایرانی با شکوهی از جنس تاریکی و طلا.">
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
+
+    :root {
+      --gold: #d7ad55;
+      --gold-light: #f5d994;
+      --bg: #090909;
+      --panel: #151411;
+      --muted: #99938a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg);
+      color: #f7f2e8;
+      font-family: 'Vazirmatn', sans-serif;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .top-line {
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    header {
+      height: 82px;
+      padding: 0 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #29251d;
+      background: #0c0b09;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: var(--gold-light);
+    }
+
+    .logo span {
+      color: white;
+    }
+
+    nav {
+      display: flex;
+      gap: 30px;
+      color: #c4bcae;
+      font-size: 13px;
+    }
+
+    nav a:hover {
+      color: var(--gold);
+    }
+
+    .admin-link {
+      border: 1px solid #80632f;
+      color: var(--gold-light);
+      padding: 9px 18px;
+      border-radius: 5px;
+      font-size: 12px;
+    }
+
+    .hero {
+      min-height: 510px;
+      padding: 90px 8%;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 75% 45%, #46341955, transparent 45%),
+        linear-gradient(110deg, #090909, #17130c 65%, #090909);
+      border-bottom: 1px solid #302719;
+    }
+
+    .hero::after {
+      content: "TAITAN";
+      position: absolute;
+      left: -20px;
+      bottom: -100px;
+      font-size: clamp(100px, 23vw, 300px);
+      font-weight: 900;
+      color: #d7ad5508;
+      direction: ltr;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      max-width: 700px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      font-size: 12px;
+      letter-spacing: 3px;
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      font-size: clamp(35px, 6vw, 67px);
+      font-weight: 900;
+      line-height: 1.5;
+      margin-bottom: 15px;
+    }
+
+    h1 span {
+      color: var(--gold);
+    }
+
+    .hero p {
+      color: #b7afa2;
+      line-height: 2.2;
+      font-size: 15px;
+      max-width: 540px;
+    }
+
+    .hero-button {
+      display: inline-block;
+      margin-top: 30px;
+      background: linear-gradient(135deg, #f1d18a, #a8792e);
+      color: #171109;
+      padding: 13px 30px;
+      border-radius: 5px;
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    main {
+      max-width: 1200px;
+      margin: auto;
+      padding: 65px 6%;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 27px;
+      gap: 15px;
+    }
+
+    .section-title {
+      font-size: 21px;
+      font-weight: 800;
+    }
+
+    .section-title span {
+      color: var(--gold);
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 7px;
+    }
+
+    .search {
+      width: 100%;
+      background: #171612;
+      border: 1px solid #393126;
+      padding: 15px 18px;
+      color: white;
+      border-radius: 6px;
+      outline: none;
+      font-family: inherit;
+      margin-bottom: 30px;
+    }
+
+    .search:focus {
+      border-color: var(--gold);
+    }
+
+    .music-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .music-card {
+      background: var(--panel);
+      border: 1px solid #29251e;
+      border-radius: 8px;
+      overflow: hidden;
+      transition: .25s;
+    }
+
+    .music-card:hover {
+      border-color: #9c783c;
+      transform: translateY(-4px);
+    }
+
+    .cover {
+      height: 175px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle, #80602d55, transparent 65%),
+        linear-gradient(135deg, #272016, #100e0b);
+      color: var(--gold);
+      font-size: 43px;
+    }
+
+    .card-info {
+      padding: 17px;
+    }
+
+    .card-info h3 {
+      font-size: 14px;
+      margin-bottom: 7px;
+    }
+
+    .card-info p {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .empty {
+      padding: 45px 20px;
+      text-align: center;
+      background: #12110e;
+      border: 1px dashed #50402a;
+      border-radius: 8px;
+      color: var(--muted);
+      line-height: 2.3;
+    }
+
+    footer {
+      text-align: center;
+      padding: 35px 15px;
+      border-top: 1px solid #29251d;
+      color: #81796c;
+      font-size: 11px;
+      line-height: 2.5;
+    }
+
+    footer strong {
+      color: var(--gold);
+      letter-spacing: 2px;
+    }
+
+    @media (max-width: 800px) {
+      header {
+        padding: 0 5%;
+      }
+
+      nav {
+        display: none;
+      }
+
+      .music-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .cover {
+        height: 135px;
+      }
+
+      .hero {
+        min-height: 440px;
+        padding: 65px 7%;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .music-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="top-line"></div>
+
+  <header>
+    <a class="logo" href="#">TAITAN <span>MUSIC</span></a>
+
+    <nav>
+      <a href="#">خانه</a>
+      <a href="#music">آرشیو موسیقی</a>
+      <a href="#about">درباره ما</a>
+    </nav>
+
+    <a class="admin-link" href="#" onclick="alert('پنل مدیریت در مرحله بعد فعال می‌شود.')">
+      مدیریت سایت
+    </a>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">THE ROYAL SOUND OF IRAN</div>
+
+      <h1>
+        موسیقی، فراتر از <span>زمان</span>
+      </h1>
+
+      <p>
+        به دنیای TAITAN MUSIC خوش آمدید.
+        خانه‌ای برای صداهای ماندگار، هنر اصیل و موسیقی ایرانی؛
+        با شکوهی تاریک، سلطنتی و متفاوت.
+      </p>
+
+      <a href="#music" class="hero-button">ورود به دنیای موسیقی</a>
+    </div>
+  </section>
+
+  <main>
+    <section id="music">
+      <div class="section-head">
+        <div>
+          <div class="section-title">آرشیو <span>موسیقی</span></div>
+          <div class="section-subtitle">صدایی برای ماندن در خاطره‌ها</div>
+        </div>
+      </div>
+
+      <input
+        id="search"
+        class="search"
+        type="search"
+        placeholder="جستجوی نام آهنگ یا خواننده..."
+      >
+
+      <div class="empty" id="empty">
+        <div style="font-size:35px;color:#d7ad55">♫</div>
+        هنوز آهنگی منتشر نشده است.
+        <br>
+        به‌زودی آثار منتخب در این بخش قرار می‌گیرند.
+      </div>
+
+      <div class="music-grid" id="musicGrid"></div>
+    </section>
+  </main>
+
+  <footer id="about">
+    <strong>TAITAN MUSIC</strong>
+    <br>
+    پلتفرم موسیقی ایرانی با هویت DARK ROYAL
+    <br>
+    تمامی حقوق این پلتفرم محفوظ است.
+    <br>
+    © 2026 TAITAN MUSIC
+  </footer>
+
+  <script>
+    const search = document.getElementById('search');
+
+    search.addEventListener('input', function () {
+      const query = this.value.trim().toLowerCase();
+      const empty = document.getElementById('empty');
+      const cards = document.querySelectorAll('.music-card');
+
+      let visible = 0;
+
+      cards.forEach(card => {
+        const match = card.textContent.toLowerCase().includes(query);
+        card.style.display = match ? '' : 'none';
+        if (match) visible++;
+      });
+
+      empty.style.display = visible === 0 ? 'block' : 'none';
+
+      if (cards.length === 0 && query) {
+        empty.textContent = 'هنوز آهنگی برای نمایش وجود ندارد.';
+      }
+    });
+  </script>
+</body>
+</html>
+
